@@ -6,7 +6,7 @@
   <title>Ian Oberholtzer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap" rel="stylesheet">
   <style>
     :root { --bg: #ffffff; --ink: #111111; }
     @media (prefers-color-scheme: dark) {
@@ -22,15 +22,70 @@
     }
     main { text-align: center; padding: 24px 16px; }
     h1 { margin: 0; font-weight: 600; font-size: clamp(48px, 12vw, 96px); letter-spacing: -0.02em; }
-    p { margin: 24px 0 0; font-size: 16px; opacity: .6; }
-    a { color: inherit; }
+    h1, .w { animation: fade .1s ease-out both; }
+    h1 { animation-delay: .1s; }
+    .w { display: inline-block; }
+    .wave { display: inline-block; transform-origin: 70% 80%; animation: wave 1.4s ease-in-out .75s 1; cursor: default; }
+    .wave:hover { animation: wave-again 1.4s ease-in-out 1; }
+    @keyframes wave {
+      0%, 100% { transform: rotate(0); }
+      15% { transform: rotate(14deg); }
+      30% { transform: rotate(-8deg); }
+      45% { transform: rotate(14deg); }
+      60% { transform: rotate(-4deg); }
+      75% { transform: rotate(10deg); }
+    }
+    @keyframes wave-again {
+      0%, 100% { transform: rotate(0); }
+      15% { transform: rotate(14deg); }
+      30% { transform: rotate(-8deg); }
+      45% { transform: rotate(14deg); }
+      60% { transform: rotate(-4deg); }
+      75% { transform: rotate(10deg); }
+    }
+    @keyframes fade { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .wave, .wave:hover { animation: none; }
+    }
+    p { margin: 16px 0 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: color-mix(in srgb, var(--ink) 60%, transparent); }
+    h1 + p { margin-top: 24px; }
+    a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--ink) 30%, transparent); white-space: nowrap; }
+    a:hover { text-decoration-color: currentColor; }
+    a .emoji { display: inline-block; width: 16px; margin-right: 5px; font-size: 14px; line-height: 1; text-align: center; }
+    a img { width: 16px; height: 16px; border-radius: 3px; vertical-align: -3px; margin-right: 5px; }
   </style>
 </head>
 <body>
   <main>
-    <h1>BRB</h1>
-    <p>Working on CardSlinger, CardDrive and PlayIRL</p>
-    <p><a href="mailto:ian.oberholtzer@gmail.com">ian.oberholtzer@gmail.com</a></p>
+    <h1><span class="wave" role="img" aria-label="Hi">👋</span></h1>
+    <p>I'm a lead product designer at <a href="https://www.bighuman.com" target="_blank" rel="noopener"><img src="icons/bighuman.png" alt="">Big Human</a>.</p>
+    <p>Some projects I'm working on are <a href="https://cardslinger.shop" target="_blank" rel="noopener"><img src="icons/cardslinger.ico" alt="">CardSlinger</a>, <a href="https://carddrive.io" target="_blank" rel="noopener"><img src="icons/carddrive.svg" alt="">CardDrive</a> and <a href="https://playirl.gg" target="_blank" rel="noopener"><img src="icons/playirl.svg" alt="">PlayIRL</a>.</p>
+    <p>Say hi at <a href="mailto:ian.oberholtzer@gmail.com"><span class="emoji" aria-hidden="true">✉️</span>ian.oberholtzer@gmail.com</a> or on <a href="https://www.linkedin.com/in/ianoberholtzer" target="_blank" rel="noopener"><img src="icons/linkedin.ico" alt="">LinkedIn</a>.</p>
   </main>
+  <script>
+    // Reveal the text one word at a time; links (icon + name) count as one word.
+    let delay = 0.25;
+    for (const p of document.querySelectorAll("main p")) {
+      const reveal = (el) => {
+        el.classList.add("w");
+        el.style.animationDelay = delay.toFixed(2) + "s";
+        delay += 0.06;
+      };
+      for (const node of [...p.childNodes]) {
+        if (node.nodeType !== 3) { reveal(node); continue; }
+        const frag = document.createDocumentFragment();
+        for (const part of node.textContent.split(/(\s+)/)) {
+          if (part === "" || /^\s+$/.test(part)) { frag.append(part); continue; }
+          const span = document.createElement("span");
+          span.textContent = part;
+          reveal(span);
+          frag.append(span);
+        }
+        node.replaceWith(frag);
+      }
+      delay += 0.12;
+    }
+    document.querySelector(".wave").style.animationDelay = (delay + 0.05).toFixed(2) + "s";
+  </script>
 </body>
 </html>
