@@ -26,23 +26,15 @@
     h1, .w { animation: fade .1s ease-out both; }
     h1 { animation-delay: .1s; }
     .w { display: inline-block; }
-    .wave { display: inline-block; transform-origin: 70% 80%; animation: wave 1.4s ease-in-out .3s 1; cursor: default; }
-    .wave:hover { animation: wave-again 1.4s ease-in-out 1; }
+    .wave { display: inline-block; transform-origin: 70% 80%; animation: wave 0.7s ease-in-out .3s 1; cursor: default; }
+    .wave:hover { animation: wave-again 0.7s ease-in-out 1; }
     @keyframes wave {
       0%, 100% { transform: rotate(0); }
-      15% { transform: rotate(14deg); }
-      30% { transform: rotate(-8deg); }
-      45% { transform: rotate(14deg); }
-      60% { transform: rotate(-4deg); }
-      75% { transform: rotate(10deg); }
+      40% { transform: rotate(8deg); }
     }
     @keyframes wave-again {
       0%, 100% { transform: rotate(0); }
-      15% { transform: rotate(14deg); }
-      30% { transform: rotate(-8deg); }
-      45% { transform: rotate(14deg); }
-      60% { transform: rotate(-4deg); }
-      75% { transform: rotate(10deg); }
+      40% { transform: rotate(8deg); }
     }
     @keyframes fade { from { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
